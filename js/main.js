@@ -1,4 +1,4 @@
-// Lumen site interactions (no dependencies). Every block is guarded so the
+// aave site interactions (no dependencies). Every block is guarded so the
 // same script runs on the homepage and all generated subpages.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -172,7 +172,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const W = 1152, L = 55, T = 12, B = 390;
     // illustrative yearly balances, 2021-2026 (not real data)
-    const lumen = [10000, 10700, 11060, 11400, 11960, 12340];
+    const aave = [10000, 10700, 11060, 11400, 11960, 12340];
     const tbill = [10000, 10030, 10110, 10570, 11160, 11840];
     const save = [10000, 10010, 10030, 10060, 10100, 10150];
     const x = (i) => L + (i / 5) * (W - L);
@@ -200,8 +200,8 @@
       const w = (W - L) / 15;
       return `C${x(i - 1) + w} ${y(arr[i - 1]) + slope(i - 1)} ${x(i) - w} ${y(v) - slope(i)} ${x(i)} ${y(v)}`;
     }).join(' ');
-    svg.append(el('path', { class: 'area', d: `${d(lumen)} L${W} ${B} L${L} ${B}Z`, fill: 'url(#areaG)' }));
-    [[save, '#a09ea3'], [tbill, '#6d6a70'], [lumen, '#998fff']].forEach(([arr, c]) => {
+    svg.append(el('path', { class: 'area', d: `${d(aave)} L${W} ${B} L${L} ${B}Z`, fill: 'url(#areaG)' }));
+    [[save, '#a09ea3'], [tbill, '#6d6a70'], [aave, '#998fff']].forEach(([arr, c]) => {
       const p = el('path', { class: 'line', d: d(arr), stroke: c });
       svg.append(p);
       p.style.setProperty('--len', Math.ceil(p.getTotalLength() + 4));
@@ -349,7 +349,7 @@
   );
 
   // ---- verify contact (demo allowlist) ----
-  const OFFICIAL = ['lumen.example', '@lumenprotocol', 'support@lumen.example', 'partners@lumen.example', 'press@lumen.example', 'security@lumen.example'];
+  const OFFICIAL = ['aave.example', '@lumenprotocol', 'support@aave.example', 'partners@aave.example', 'press@aave.example', 'security@aave.example'];
   $$('[data-verify]').forEach((f) =>
     f.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -359,8 +359,8 @@
       out.hidden = false;
       out.className = 'verify__out ' + (ok ? 'is-ok' : 'is-bad');
       out.textContent = ok
-        ? `✓ "${v}" is an official Lumen contact.`
-        : `✕ "${v}" is not an official Lumen contact. Do not share keys or send funds.`;
+        ? `✓ "${v}" is an official aave contact.`
+        : `✕ "${v}" is not an official aave contact. Do not share keys or send funds.`;
     })
   );
 
@@ -380,7 +380,7 @@
     $$('button', box).forEach((b) => b.addEventListener('click', () => {
       const allow = !!b.dataset.allow;
       // same shape as the preferences page: necessary, performance, product, marketing
-      try { localStorage.setItem('lumen-analytics', JSON.stringify([true, allow, allow, allow])); } catch {}
+      try { localStorage.setItem('aave-analytics', JSON.stringify([true, allow, allow, allow])); } catch {}
       $$('.toggles input:not(:disabled)').forEach((c) => { c.checked = allow; });
       close();
     }));
@@ -393,11 +393,11 @@
   if (tog) {
     const boxes = $$('input[type=checkbox]', tog);
     try {
-      const saved = JSON.parse(localStorage.getItem('lumen-analytics') || 'null');
+      const saved = JSON.parse(localStorage.getItem('aave-analytics') || 'null');
       if (saved) boxes.forEach((b, i) => { if (!b.disabled) b.checked = !!saved[i]; });
     } catch {}
     $('[data-save]', tog).addEventListener('click', () => {
-      try { localStorage.setItem('lumen-analytics', JSON.stringify(boxes.map((b) => b.checked))); } catch {}
+      try { localStorage.setItem('aave-analytics', JSON.stringify(boxes.map((b) => b.checked))); } catch {}
       $('.cform__ok', tog).hidden = false;
     });
   }
@@ -434,7 +434,7 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); docSearch.focus(); }
   });
 
-  // ---- savings calculator (Lumen App page) ----
+  // ---- savings calculator (aave App page) ----
   const calc = $('[data-calc]');
   if (calc) {
     const RATE = 0.058 / 12;

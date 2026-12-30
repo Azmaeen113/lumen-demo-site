@@ -8,118 +8,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/pages.css" />
-  <link rel="stylesheet" href="../css/refresh.css" />
-  <link rel="stylesheet" href="../css/features.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/pages.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/refresh.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/features.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/info.css?v=1798617985" />
 </head>
 <body class="subpage" data-root="../">
-  <!-- ============ NAV ============ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="lumen-mark" viewBox="0 0 32 32">
       <path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/>
       <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
     </symbol>
   </svg>
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="../index.html" class="logo" aria-label="Lumen home">
-        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark" /></svg>
-        <span class="logo__word">lumen</span>
-      </a>
-      <nav class="nav__links" aria-label="Primary">
-        <div class="nav__item nav__item--mega">
-          <button class="nav__link" aria-haspopup="true" aria-expanded="false">Products</button>
-          <div class="menu">
-            <a class="menu__a" href="../pages/app.html"><span class="tile tile--app"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span><span><b>Lumen App</b><small>Savings for every day</small></span></a>
-            <a class="menu__a" href="../pages/pro.html"><span class="tile tile--pro"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span><span><b>Lumen Pro<span class="tag tag--v4">V4</span></b><small>The full power of DeFi</small></span></a>
-            <a class="menu__a" href="../pages/v3.html"><span class="tile tile--v3"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span><span><b>Lumen<span class="tag tag--v3">V3</span></b><small>The battle-tested protocol</small></span><svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          </div>
-        </div>
-        <div class="nav__item nav__item--mega">
-          <button class="nav__link" aria-haspopup="true" aria-expanded="false">Solutions</button>
-          <div class="menu">
-            <a class="menu__a" href="../pages/kit.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 8v4l-12 6L4 12V8z" fill="currentColor"/><path d="m4 14 12 6 12-6v4l-12 6-12-6z" fill="currentColor" opacity=".7"/><path d="m4 20 12 6 12-6v4l-12 6-12-6z" fill="currentColor" opacity=".45"/></svg></span><span><b>Lumen Kit</b><small>Build with Lumen</small></span></a>
-            <a class="menu__a" href="../pages/stable-vaults.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26 25 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="8.5" cy="9" r="4.5" fill="currentColor" opacity=".55"/><circle cx="23.5" cy="23" r="4.5" fill="currentColor" opacity=".55"/></svg></span><span><b>Stable Vaults</b><small>Predictable stablecoin yields</small></span></a>
-            <a class="menu__a" href="../pages/lusd.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9v14M12.5 12.5c0-1.4 1.6-2.4 3.5-2.4s3.5.9 3.5 2.4-1.6 2.2-3.5 2.6-3.5 1.2-3.5 2.6 1.6 2.4 3.5 2.4 3.5-1 3.5-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>LUSD + sLUSD</b><small>Lumen-native stablecoin + savings</small></span></a>
-            <a class="menu__a" href="../pages/agents.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="13" width="26" height="16" rx="6" fill="currentColor"/><circle cx="11.5" cy="20" r="2" fill="#fff"/><circle cx="20.5" cy="20" r="2" fill="#fff"/><path d="M16 11V6" stroke="currentColor" stroke-width="2.4" opacity=".55"/><circle cx="16" cy="5" r="3" fill="currentColor" opacity=".55"/></svg></span><span><b>Lumen for Agents</b><small>The lending layer for AI agents</small></span></a>
-            <a class="menu__a" href="../pages/docs.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8q0-3 3-3.500l8-1.500v5l-3 1q-2 1-2 3v11l-6 2z" fill="currentColor"/><path d="M13 13q0-2 2-2.600l11-2.900q2-.5 2 1.500v15q0 2-2 2.600l-11 2.900q-2 .5-2-1.500z" fill="currentColor" opacity=".55"/></svg></span><span><b>Documentation</b><small>Technical guides for developers</small></span></a>
-            <a class="menu__a" href="../pages/case-studies.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="18" height="24" rx="4" fill="currentColor"/><path d="M9 11h8M9 16h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M24 7q5 1 5 5v8q0 4-5 5z" fill="currentColor" opacity=".55"/></svg></span><span><b>Partners</b><small>The best build on Lumen</small></span></a>
-          </div>
-        </div>
-        <div class="nav__item nav__item--mega">
-          <button class="nav__link" aria-haspopup="true" aria-expanded="false">Resources</button>
-          <div class="menu">
-            <a class="menu__a" href="../pages/blog.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="13" height="26" rx="3" fill="currentColor"/><rect x="17" y="3" width="8" height="26" rx="2.500" fill="currentColor" opacity=".55"/><rect x="27" y="3" width="3.500" height="26" rx="1.700" fill="currentColor"/></svg></span><span><b>Blog</b><small>The latest news &amp; updates</small></span></a>
-            <a class="menu__a" href="../pages/brand.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15a13 12 0 0 1 26 0h-7a6 5 0 0 0-12 0z" fill="currentColor"/><path d="M3 30a13 12 0 0 1 26 0h-7a6 5 0 0 0-12 0z" fill="currentColor" opacity=".55"/></svg></span><span><b>Brand</b><small>Assets, examples &amp; guides</small></span></a>
-            <a class="menu__a" href="../pages/faqs.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12a6 6 0 0 1 0 12H2V9a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M12 17h12a6 6 0 0 1 6 6v6H12a6 6 0 0 1 0-12z" fill="currentColor" opacity=".55"/></svg></span><span><b>FAQs</b><small>Answers to common questions</small></span></a>
-            <a class="menu__a" href="../pages/help.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h24a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M9 4h14a7 7 0 0 1-14 0z" fill="currentColor" opacity=".55"/></svg></span><span><b>Help &amp; Support</b><small>Guides, articles &amp; more</small></span></a>
-            <a class="menu__a" href="../pages/policy.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v25M10 28.500h12M6 9h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m7 11 5 10a5 4 0 0 1-10 0zM25 11l5 10a5 4 0 0 1-10 0z" fill="currentColor" opacity=".55"/></svg></span><span><b>Policy</b><small>Regulatory submissions</small></span></a>
-            <a class="menu__a" href="../pages/security.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h17L5 24V6q0-3 3-3z" fill="currentColor"/><path d="M27 7v12q0 8-11 11-5-1-8-4z" fill="currentColor" opacity=".55"/></svg></span><span><b>Security</b><small>Audit &amp; compliance reports</small></span></a>
-            <a class="menu__a" href="../pages/insights.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><path d="M5 20A12 12 0 0 1 18 4M27 12a12 12 0 0 1-13 16" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" opacity=".6"/><circle cx="25" cy="7" r="3" fill="currentColor" opacity=".55"/><circle cx="7" cy="25" r="3" fill="currentColor" opacity=".55"/></svg></span><span><b>Insights</b><small>Protocol metrics &amp; updates</small></span><svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-            <a class="menu__a" href="../pages/governance.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12q0-2 2-3l9-5q2-1 4 0l9 5q2 1 2 3 0 1-1 1H4q-1 0-1-1z" fill="currentColor"/><path d="M6 17v11M13 17v11M19 17v11M26 17v11" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" opacity=".55"/></svg></span><span><b>Governance</b><small>The Lumen governance forum</small></span><svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-            <a class="menu__a" href="../pages/bug-bounty.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="11" rx="13" ry="7" fill="currentColor" opacity=".55"/><path d="M3 17q4 6 13 6t13-6v3q-2 8-13 8T3 20z" fill="currentColor"/></svg></span><span><b>Bug Bounty</b><small>Report responsibly, get rewarded</small></span><svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          </div>
-        </div>
-        <div class="nav__item nav__item--mega">
-          <button class="nav__link" aria-haspopup="true" aria-expanded="false">About</button>
-          <div class="menu">
-            <a class="menu__a" href="../pages/labs.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15Q15 4 4 4v11q0 5 12 7 12-2 12-7V4q-11 0-12 11z" fill="currentColor" opacity=".55"/><path d="M4 23q3-1 6 1t6 2 6-2 6-1v3q0 3-3 3H7q-3 0-3-3z" fill="currentColor"/></svg></span><span><b>Lumen Labs</b><small>Learn about Lumen Labs</small></span></a>
-            <a class="menu__a" href="../pages/careers.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 8V6q0-3 3-3h4q3 0 3 3v2" fill="none" stroke="currentColor" stroke-width="2.600" opacity=".55"/><path d="M2 11q0-3 3-3h22q3 0 3 3v4q-6 4-14 4T2 15z" fill="currentColor"/><path d="M3 19q6 3 13 3t13-3v7q0 3-3 3H6q-3 0-3-3z" fill="currentColor" opacity=".55"/></svg></span><span><b>Careers</b><small>Build the future of finance</small></span></a>
-          </div>
-        </div>
-        <div class="nav__item nav__item--use">
-          <button class="btn btn--nav" aria-haspopup="true" aria-expanded="false">Use Lumen</button>
-          <div class="menu">
-            <a class="menu__a" href="../pages/v3.html"><span class="tile tile--v3 tile--sm"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span><b>Lumen<span class="tag tag--v3">V3</span></b><svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-            <a class="menu__a" href="../pages/pro.html"><span class="tile tile--pro tile--sm"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span><b>Lumen Pro<span class="tag tag--v4">V4</span></b><svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          </div>
-        </div>
-      </nav>
-      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
-    </div>
-    <div class="mnav" id="mnav">
-      <div class="mnav__inner">
-        <details class="mnav__group">
-          <summary>Products<span class="qa__plus"></span></summary>
-          <a href="../pages/app.html"><span class="tile tile--app tile--sm"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>Lumen App</a><a href="../pages/pro.html"><span class="tile tile--pro tile--sm"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>Lumen Pro<span class="tag tag--v4">V4</span></a><a href="../pages/v3.html"><span class="tile tile--v3 tile--sm"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>Lumen<span class="tag tag--v3">V3</span></a>
-        </details>
-        <details class="mnav__group">
-          <summary>Solutions<span class="qa__plus"></span></summary>
-          <a href="../pages/kit.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 8v4l-12 6L4 12V8z" fill="currentColor"/><path d="m4 14 12 6 12-6v4l-12 6-12-6z" fill="currentColor" opacity=".7"/><path d="m4 20 12 6 12-6v4l-12 6-12-6z" fill="currentColor" opacity=".45"/></svg></span>Lumen Kit</a><a href="../pages/stable-vaults.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26 25 6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="8.5" cy="9" r="4.5" fill="currentColor" opacity=".55"/><circle cx="23.5" cy="23" r="4.5" fill="currentColor" opacity=".55"/></svg></span>Stable Vaults</a><a href="../pages/pulse.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22V14a8 8 0 0 1 16 0v8l2 2H6zM13 27h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Pulse</a><a href="../pages/lusd.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9v14M12.5 12.5c0-1.4 1.6-2.4 3.5-2.4s3.5.9 3.5 2.4-1.6 2.2-3.5 2.6-3.5 1.2-3.5 2.6 1.6 2.4 3.5 2.4 3.5-1 3.5-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>LUSD + sLUSD</a><a href="../pages/agents.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="13" width="26" height="16" rx="6" fill="currentColor"/><circle cx="11.5" cy="20" r="2" fill="#fff"/><circle cx="20.5" cy="20" r="2" fill="#fff"/><path d="M16 11V6" stroke="currentColor" stroke-width="2.4" opacity=".55"/><circle cx="16" cy="5" r="3" fill="currentColor" opacity=".55"/></svg></span>Lumen for Agents</a><a href="../pages/docs.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8q0-3 3-3.500l8-1.500v5l-3 1q-2 1-2 3v11l-6 2z" fill="currentColor"/><path d="M13 13q0-2 2-2.600l11-2.900q2-.5 2 1.500v15q0 2-2 2.600l-11 2.900q-2 .5-2-1.500z" fill="currentColor" opacity=".55"/></svg></span>Documentation</a><a href="../pages/case-studies.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="18" height="24" rx="4" fill="currentColor"/><path d="M9 11h8M9 16h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M24 7q5 1 5 5v8q0 4-5 5z" fill="currentColor" opacity=".55"/></svg></span>Partners</a>
-        </details>
-        <details class="mnav__group">
-          <summary>Resources<span class="qa__plus"></span></summary>
-          <a href="../pages/blog.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="13" height="26" rx="3" fill="currentColor"/><rect x="17" y="3" width="8" height="26" rx="2.500" fill="currentColor" opacity=".55"/><rect x="27" y="3" width="3.500" height="26" rx="1.700" fill="currentColor"/></svg></span>Blog</a><a href="../pages/brand.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15a13 12 0 0 1 26 0h-7a6 5 0 0 0-12 0z" fill="currentColor"/><path d="M3 30a13 12 0 0 1 26 0h-7a6 5 0 0 0-12 0z" fill="currentColor" opacity=".55"/></svg></span>Brand</a><a href="../pages/faqs.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12a6 6 0 0 1 0 12H2V9a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M12 17h12a6 6 0 0 1 6 6v6H12a6 6 0 0 1 0-12z" fill="currentColor" opacity=".55"/></svg></span>FAQs</a><a href="../pages/help.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h24a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M9 4h14a7 7 0 0 1-14 0z" fill="currentColor" opacity=".55"/></svg></span>Help &amp; Support</a><a href="../pages/policy.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v25M10 28.500h12M6 9h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m7 11 5 10a5 4 0 0 1-10 0zM25 11l5 10a5 4 0 0 1-10 0z" fill="currentColor" opacity=".55"/></svg></span>Policy</a><a href="../pages/security.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h17L5 24V6q0-3 3-3z" fill="currentColor"/><path d="M27 7v12q0 8-11 11-5-1-8-4z" fill="currentColor" opacity=".55"/></svg></span>Security</a><a href="../pages/insights.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><path d="M5 20A12 12 0 0 1 18 4M27 12a12 12 0 0 1-13 16" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" opacity=".6"/><circle cx="25" cy="7" r="3" fill="currentColor" opacity=".55"/><circle cx="7" cy="25" r="3" fill="currentColor" opacity=".55"/></svg></span>Insights</a><a href="../pages/governance.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12q0-2 2-3l9-5q2-1 4 0l9 5q2 1 2 3 0 1-1 1H4q-1 0-1-1z" fill="currentColor"/><path d="M6 17v11M13 17v11M19 17v11M26 17v11" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" opacity=".55"/></svg></span>Governance</a><a href="../pages/bug-bounty.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="11" rx="13" ry="7" fill="currentColor" opacity=".55"/><path d="M3 17q4 6 13 6t13-6v3q-2 8-13 8T3 20z" fill="currentColor"/></svg></span>Bug Bounty</a>
-        </details>
-        <details class="mnav__group">
-          <summary>About<span class="qa__plus"></span></summary>
-          <a href="../pages/labs.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15Q15 4 4 4v11q0 5 12 7 12-2 12-7V4q-11 0-12 11z" fill="currentColor" opacity=".55"/><path d="M4 23q3-1 6 1t6 2 6-2 6-1v3q0 3-3 3H7q-3 0-3-3z" fill="currentColor"/></svg></span>Lumen Labs</a><a href="../pages/careers.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 8V6q0-3 3-3h4q3 0 3 3v2" fill="none" stroke="currentColor" stroke-width="2.600" opacity=".55"/><path d="M2 11q0-3 3-3h22q3 0 3 3v4q-6 4-14 4T2 15z" fill="currentColor"/><path d="M3 19q6 3 13 3t13-3v7q0 3-3 3H6q-3 0-3-3z" fill="currentColor" opacity=".55"/></svg></span>Careers</a><a href="../pages/contact.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m5 9 11 8 11-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>Contact</a><a href="../pages/press.html"><span class="menu__ic"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 15h9M12 20h9M18 4v6h7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>Press</a>
-        </details>
-        <a href="../pages/app.html" class="btn btn--dark mnav__cta">Use Lumen</a>
-      </div>
-    </div>
-  </header>
+  <header class="dnav inav"><a href="../index.html" class="logo" aria-label="Lumen home"><span class="logo__mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg></span><span class="logo__word">lumen</span><em>Insights</em></a><nav aria-label="Insights"><a href="#dashboard">Dashboard</a><a href="#news">Newsroom</a><a href="#events">Events</a><a href="governance.html">Governance</a><a href="#faqs">FAQs</a></nav><a class="btn btn--nav" href="app.html">Use Lumen</a></header>
   <main>
-    <section class="phero phero--vis">
-      <div class="hero__bg" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span></div>
-      <div class="phero__content">
+    <section class="icoin"><div aria-hidden="true"><span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg></span></div></section>
+    <section class="x x--tight"><div class="iintro"><h1 class="reveal">Open finance,<br>open numbers.</h1><p class="reveal">Follow how Lumen is performing, how decisions are made and what is coming next. Everything is gathered here so holders and newcomers can see the same picture.</p></div><div class="istats"><div class="reveal"><b data-count="2.04" data-dec="2" data-prefix="$" data-suffix="B">$2.04B</b><small>Total interest paid</small></div><div class="istats__tall reveal"><b data-count="3.9" data-dec="1" data-prefix="$" data-suffix="T">$3.9T</b><small>Lifetime deposits</small><div aria-hidden="true"><i style="height:8%"></i><i style="height:12%"></i><i style="height:11%"></i><i style="height:18%"></i><i style="height:24%"></i><i style="height:22%"></i><i style="height:34%"></i><i style="height:41%"></i><i style="height:38%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:61%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div><div class="reveal"><b data-count="1.2" data-dec="1" data-prefix="$" data-suffix="T">$1.2T</b><small>Lifetime loans</small></div></div></section>
+    <section class="x x--tight" id="dashboard"><div class="xh">
         
-        <div class="badge reveal"><span class="badge__icon badge__icon--app"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V14M12 27V6M19 27v-9M26 27V10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>Insights</div>
-        <h1 class="display reveal">Protocol Insights</h1>
-        <p class="lead reveal">Market data across every Lumen deployment, updated continuously. (Figures on this demo are illustrative.)</p>
+        <h2 class="xh__t reveal">Performance</h2>
         
-      </div>
-      <div class="phero__visual reveal"><div class="art art--bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:92%"></i><span class="art__chip">+5.80% APY</span></div></div>
-    </section>
-    <section class="wrap"><div class="card-panel network">
-      
-      <div class="network__stats network__stats--3"><div class="stat reveal"><div class="stat__val">$31.2B</div><div class="stat__lbl">Net deposits</div></div><div class="stat reveal"><div class="stat__val">$91.6B</div><div class="stat__lbl">Monthly volume</div></div><div class="stat reveal"><div class="stat__val">$2.04B</div><div class="stat__lbl">Interest to lenders</div></div></div>
-    </div></section>
-    <section class="sec"><div class="container">
-      <div class="sec__head"><h2 class="h-md reveal">Top markets</h2></div>
-      <div class="tbl-wrap reveal"><table class="tbl"><thead><tr><th>Asset</th><th>Supply APY</th><th>Borrow APY</th><th>Total supplied</th><th>Utilisation</th></tr></thead>
-      <tbody><tr><td><span class="tchip tchip--l"><i style="--c:#3b82f6"></i>USDC</span></td><td>5.80%</td><td>6.92%</td><td>$6.1B</td><td>84%</td></tr><tr><td><span class="tchip tchip--l"><i style="--c:#2a9d8f"></i>USDT</span></td><td>5.42%</td><td>6.71%</td><td>$4.3B</td><td>81%</td></tr><tr><td><span class="tchip tchip--l"><i style="--c:#7c83a6"></i>wETH</span></td><td>1.94%</td><td>2.66%</td><td>$9.8B</td><td>44%</td></tr><tr><td><span class="tchip tchip--l"><i style="--c:#f59e0b"></i>wBTC</span></td><td>0.12%</td><td>0.88%</td><td>$3.2B</td><td>18%</td></tr><tr><td><span class="tchip tchip--l"><i style="--c:#9b8cff"></i>LUSD</span></td><td>6.10%</td><td>7.40%</td><td>$0.4B</td><td>88%</td></tr></tbody></table></div>
+        
+      </div><div class="ichart reveal" data-metrics='{"deposits":["Deposits","$31.2B",[1.4,9.8,6.1,9.4,18.7,27.5,31.2],"B"],"loans":["Outstanding loans","$12.6B",[0.5,4.1,2.3,3.8,7.6,11.2,12.6],"B"],"revenue":["Revenue in 2026","$124M",[4,38,26,41,88,117,124],"M"]}'><div class="ichart__h"><div><b data-m-val>$31.2B</b><small data-m-name>Deposits</small></div><span>Yearly</span></div><div class="ichart__b"><div><span>$1.4B</span><i style="height:4.5%"></i><small>2020</small></div><div><span>$9.8B</span><i style="height:31.4%"></i><small>2021</small></div><div><span>$6.1B</span><i style="height:19.6%"></i><small>2022</small></div><div><span>$9.4B</span><i style="height:30.1%"></i><small>2023</small></div><div><span>$18.7B</span><i style="height:59.9%"></i><small>2024</small></div><div><span>$27.5B</span><i style="height:88.1%"></i><small>2025</small></div><div><span>$31.2B</span><i style="height:100.0%"></i><small>2026</small></div></div></div>
+      <div class="xg xg--3 imetrics"><button type="button" class="is-on" data-m="deposits" aria-pressed="true"><b>$31.2B</b><small>Deposits</small></button><button type="button" class="" data-m="loans" aria-pressed="false"><b>$12.6B</b><small>Outstanding loans</small></button><button type="button" class="" data-m="revenue" aria-pressed="false"><b>$124M</b><small>Revenue in 2026</small></button></div><p class="chart__note">Illustrative figures for demonstration</p></section>
+    <section class="x x--tight"><div class="ivision reveal"><h2>Where we are heading</h2><p>Credit markets that hold more kinds of assets, serve more people, and stay open for anyone to inspect.</p><div><span class="lk"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg><b>lumen</b></span><b>Credit for everyone</b><small>Lumen Labs</small><i></i><i></i><a href="labs.html" class="btn btn--primary">Read About Us</a></div></div></section>
+    <section class="x " id="events"><div class="ievents"><div class="xh">
+        
+        <h2 class="xh__t reveal">Events and resources</h2>
+        
+        
+      </div><div><article class="reveal"><time>22 October 2026</time><h3>Quarterly review: Q3 2026</h3><p>A walk through the numbers, new markets and questions from the community.</p></article><article class="reveal"><time>6 August 2026</time><h3>Ask the team</h3><p>An open session on Lumen App, Stable Vaults and the V4 roadmap.</p></article><a class="link-arrow reveal" href="blog.html">See More <span>→</span></a></div></div></section>
+    <section class="x x--tight" id="news"><div class="xh">
+        
+        <h2 class="xh__t reveal">Newsroom</h2>
+        
+        <a class="link-arrow reveal" href="blog.html">More News <span>→</span></a>
+      </div><div class="xg xg--3 inews"><a class="reveal" href="stable-vaults.html"><div class="bcover" style="--h:285" aria-hidden="true"><small><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg>lumen</small><b>Vesta<br>Earn Vaults</b><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg></div><h3>Vesta opens three stablecoin vaults on Lumen v4</h3><p>The new vaults use Core and Prime markets, with every allocation visible onchain.</p></a><a class="reveal" href="agents.html"><div class="bcover bcover--dark" style="--h:262" aria-hidden="true"><small><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg>lumen</small><b>Lumen MCP</b><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg></div><h3>Connect your AI assistant with Lumen MCP</h3><p>One endpoint lets assistants read markets and prepare actions for your approval.</p></a><a class="reveal" href="pro.html"><div class="bcover bcover--dark" style="--h:250" aria-hidden="true"><small><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg>lumen</small><b>Lumen v4</b><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark"/></svg></div><h3>Introducing Lumen v4</h3><p>Shared liquidity, risk-based pricing and simpler building blocks.</p></a></div></section>
+    <div id="faqs"><section class="faq faq--page">
+      <h2 class="h-md faq__title reveal">FAQs</h2>
+      <div class="faq__list"><details class="qa reveal"><summary>What is Lumen Insights?<span class="qa__plus"></span></summary><div class="qa__body"><p>A single place for protocol figures, events and news.</p></div></details><details class="qa reveal"><summary>How often is it updated?<span class="qa__plus"></span></summary><div class="qa__body"><p>This is a demo, so the figures are fixed examples.</p></div></details><details class="qa reveal"><summary>Where are older reports?<span class="qa__plus"></span></summary><div class="qa__body"><p>Past updates are collected on the blog.</p></div></details><details class="qa reveal"><summary>How do I get in touch?<span class="qa__plus"></span></summary><div class="qa__body"><p>Use the contact page and choose the topic that fits best.</p></div></details></div>
+    </section></div>
+    <section class="wrap"><div class="card-panel newsletter newsletter--solo reveal">
+      <h2 class="h-sm">Stay Updated</h2>
+      <p class="muted">Hear about launches and news from Lumen Labs first.</p>
+      <form class="nl-form" onsubmit="event.preventDefault(); this.classList.add('is-done');">
+        <input type="email" placeholder="Email" aria-label="Email" required />
+        <button class="btn btn--dark" type="submit"><span class="nl-default">Notify Me</span><span class="nl-done">You're in ✓</span></button>
+      </form>
     </div></section>
   </main>
   <!-- ============ FOOTER ============ -->
@@ -148,6 +84,6 @@
     </div>
     <p class="footer__legal">Lumen is a fictional demonstration website. It provides illustrative information about a decentralised, non-custodial liquidity protocol made up of open-source, self-executing smart contracts. Figures, partners and products shown are placeholders. Lumen Labs does not control or operate any protocol on any blockchain network.</p>
   </footer>
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.js?v=1798617985" defer></script>
 </body>
 </html>

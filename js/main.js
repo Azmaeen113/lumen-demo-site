@@ -245,16 +245,99 @@
     );
   });
 
-  // ---- page search (docs, faqs, help): filters visible text blocks ----
+  // ---- page search (docs, FAQs, forum): filters visible text blocks ----
   $$('[data-search]').forEach((input) => {
-    const targets = $$('.qa, .tcard, .row, .post, .dcard');
-    input.addEventListener('input', () => {
+    const targets = $$('.qa, .tcard, .row, .post, .dcard, .gtopic');
+    const run = () => {
       const q = input.value.trim().toLowerCase();
-      targets.forEach((t) => {
-        t.hidden = q && !t.textContent.toLowerCase().includes(q);
-      });
-    });
+      targets.forEach((t) => { t.hidden = !!q && !t.textContent.toLowerCase().includes(q); });
+      $$('.ifaq section').forEach((s) => { s.hidden = !$('.qa:not([hidden])', s); });
+      const none = $('[data-none]');
+      if (none) none.hidden = targets.some((t) => !t.hidden);
+    };
+    input.addEventListener('input', run);
+    const asked = new URLSearchParams(location.search).get('q');
+    if (asked) { input.value = asked; run(); }
   });
+
+  // ---- select filter (policy, forum) ----
+  $$('[data-filter-select]').forEach((sel) =>
+    sel.addEventListener('change', () => $$('[data-tag]').forEach((el) => { el.hidden = sel.value !== '*' && el.dataset.tag !== sel.value; }))
+  );
+
+  // ---- forum sorting ----
+  $$('[data-sort]').forEach((b) =>
+    b.addEventListener('click', () => {
+      $$('[data-sort]').forEach((o) => o.classList.toggle('is-on', o === b));
+      const key = b.dataset.sort;
+      const by = { days: (a, c) => a.dataset.days - c.dataset.days, views: (a, c) => c.dataset.views - a.dataset.views, cat: (a, c) => a.dataset.cat.localeCompare(c.dataset.cat) }[key];
+      $('.glist').append(...$$('.gtopic').sort(by));
+    })
+  );
+
+  // ---- blog page numbers, kept in step with the topic filter ----
+  const pager = $('[data-pager]');
+  if (pager) {
+    const PER_PAGE = 10;
+    const rows = $$('.brow');
+    let page = 0;
+    const draw = () => {
+      const tag = $('.filter.is-on').dataset.filter;
+      const list = rows.filter((r) => tag === '*' || r.dataset.tag === tag);
+      const pages = Math.ceil(list.length / PER_PAGE);
+      rows.forEach((r) => { r.hidden = true; });
+      list.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach((r) => { r.hidden = false; });
+      pager.hidden = pages < 2;
+      const button = (label, to, name) => `<button type="button" data-to="${to}" aria-label="${name}"${to === page ? ' aria-current="page"' : ''}${to < 0 || to >= pages ? ' disabled' : ''}>${label}</button>`;
+      pager.innerHTML = button('‹', page - 1, 'Previous page') + Array.from({ length: pages }, (_, i) => button(i + 1, i, `Page ${i + 1}`)).join('') + button('›', page + 1, 'Next page');
+    };
+    $$('.filter').forEach((f) => f.addEventListener('click', () => { page = 0; draw(); }));
+    pager.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      page = +b.dataset.to;
+      draw();
+      $('.blist').scrollIntoView();
+    });
+    draw();
+  }
+
+  // ---- highlight the current section in a side menu ----
+  $$('[data-spy]').forEach((nav) => {
+    const links = $$('a', nav);
+    const secs = links.map((a) => $(a.getAttribute('href')));
+    const mark = () => {
+      let at = 0;
+      secs.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < innerHeight * 0.4) at = i; });
+      links.forEach((a, i) => a.classList.toggle('is-on', i === at));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  });
+
+  // ---- insights: switch the chart between metrics ----
+  const metricBox = $('[data-metrics]');
+  if (metricBox) {
+    const data = JSON.parse(metricBox.dataset.metrics);
+    $$('[data-m]').forEach((b) =>
+      b.addEventListener('click', () => {
+        $$('[data-m]').forEach((o) => { o.classList.toggle('is-on', o === b); o.setAttribute('aria-pressed', String(o === b)); });
+        const [name, total, values, suffix] = data[b.dataset.m];
+        $('[data-m-val]').textContent = total;
+        $('[data-m-name]').textContent = name;
+        const max = Math.max(...values);
+        $$('.ichart__b > div').forEach((col, i) => {
+          $('span', col).textContent = `$${values[i]}${suffix}`;
+          $('i', col).style.height = `${(values[i] / max) * 100}%`;
+        });
+      })
+    );
+  }
+
+  // ---- open a folded item when a link points at it ----
+  const openTarget = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; };
+  addEventListener('hashchange', openTarget);
+  openTarget();
 
   // ---- demo forms (never send anything) ----
   $$('[data-demo-form]').forEach((f) =>
@@ -266,7 +349,7 @@
   );
 
   // ---- verify contact (demo allowlist) ----
-  const OFFICIAL = ['lumen.example', '@lumenprotocol', 'support@lumen.example', 'partners@lumen.example', 'press@lumen.example'];
+  const OFFICIAL = ['lumen.example', '@lumenprotocol', 'support@lumen.example', 'partners@lumen.example', 'press@lumen.example', 'security@lumen.example'];
   $$('[data-verify]').forEach((f) =>
     f.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -280,6 +363,30 @@
         : `✕ "${v}" is not an official Lumen contact. Do not share keys or send funds.`;
     })
   );
+
+  // ---- cookie popup: opened by Manage Analytics in the footer, choice stays in this browser ----
+  const openCookies = () => {
+    const old = $('.cookie');
+    if (old) return $('button', old).focus();
+    const box = document.createElement('div');
+    box.className = 'cookie';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Cookie choices');
+    box.innerHTML = `<p>We use cookies to improve your visit, tailor content and understand our traffic. <a href="${document.body.dataset.root || ''}pages/legal.html#cookies">Cookie Policy</a></p><div><button type="button" data-allow="1">Accept All</button><button type="button">Deny All</button></div>`;
+    document.body.append(box);
+    const close = () => { box.remove(); removeEventListener('keydown', onKey); };
+    const onKey = (e) => e.key === 'Escape' && close();
+    addEventListener('keydown', onKey);
+    $$('button', box).forEach((b) => b.addEventListener('click', () => {
+      const allow = !!b.dataset.allow;
+      // same shape as the preferences page: necessary, performance, product, marketing
+      try { localStorage.setItem('lumen-analytics', JSON.stringify([true, allow, allow, allow])); } catch {}
+      $$('.toggles input:not(:disabled)').forEach((c) => { c.checked = allow; });
+      close();
+    }));
+    $('button', box).focus();
+  };
+  $$('.footer a[href$="analytics.html"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openCookies(); }));
 
   // ---- analytics preferences (stored only in this browser) ----
   const tog = $('.toggles');
@@ -321,8 +428,8 @@
     }));
   });
 
-  // ---- docs: Ctrl/Cmd+K focuses search ----
-  const docSearch = $('.dsearch input');
+  // ---- Ctrl/Cmd+K focuses the page's search ----
+  const docSearch = $('.dsearch input, .hsearch input, .itoc input, .gsearch input');
   docSearch && addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); docSearch.focus(); }
   });

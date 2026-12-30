@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verify Contact — Lumen</title>
+  <title>Verify a Contact — Lumen</title>
   <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/pages.css" />
-  <link rel="stylesheet" href="../css/refresh.css" />
-  <link rel="stylesheet" href="../css/features.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/pages.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/refresh.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/features.css?v=1798617985" />
+  <link rel="stylesheet" href="../css/info.css?v=1798617985" />
 </head>
 <body class="subpage" data-root="../">
   <!-- ============ NAV ============ -->
@@ -101,29 +102,14 @@
     </div>
   </header>
   <main>
-    <section class="phero">
-      <div class="hero__bg" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span></div>
-      <div class="phero__content">
+    <section class="phero xhero iverify"><div class="phero__content"><h1 class="display reveal">Verify a Lumen contact</h1><p class="lead reveal">Enter a handle, link or email to check whether it belongs to Lumen Labs.</p>
+      <form class="reveal" data-verify><label>Who contacted you?<input type="text" placeholder="Paste a handle, link or email" required /></label><button class="btn btn--dark" type="submit">Verify</button><div class="verify__out" role="status" hidden></div><p><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h17L5 24V6q0-3 3-3z" fill="currentColor"/><path d="M27 7v12q0 8-11 11-5-1-8-4z" fill="currentColor" opacity=".55"/></svg>If a contact does not pass this check, do not reply to it.</p></form></div></section>
+    <section class="x "><div class="xh xh--c">
         
-        <div class="badge reveal"><span class="badge__icon badge__icon--app"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.3 11.6 10 14 5.7-2.4 10-7.5 10-14V7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11.5 16 3.2 3.2 6-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verify Contact</div>
-        <h1 class="display reveal">Is It Really Us?</h1>
-        <p class="lead reveal">Scammers impersonate crypto teams. Check any email, social handle or domain before you trust it.</p>
+        <h2 class="xh__t reveal">Not on the list? Not from us.</h2>
+        <p class="xh__l reveal">We compare what you enter with the official Lumen contacts in this demo, such as support@lumen.example.</p>
         
-      </div>
-      
-    </section>
-    <section class="sec"><div class="container container--sm">
-      <form class="card-panel verify reveal" data-verify>
-        <h2 class="h-sm">Check a contact</h2>
-        <p class="muted">Enter an email address, handle, domain or wallet address that claims to represent Lumen.</p>
-        <div class="nl-form"><input type="text" placeholder="e.g. support@lumen.example" aria-label="Contact to verify" required /><button class="btn btn--dark" type="submit">Verify</button></div>
-        <div class="verify__out" hidden></div>
-      </form>
-    </div></section>
-    <section class="sec"><div class="container">
-      <div class="sec__head"><h2 class="h-md reveal">Red flags</h2></div>
-      <div class="fgrid fgrid--3"><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 16h11M24 16v5M28 16v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Asking for keys</h3><p>We will never ask for seed phrases or private keys.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 6 18h9l-1 11 12-15h-9z" fill="currentColor"/></svg><h3>Urgency</h3><p>"Act now or lose funds" is a classic scam tactic.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m5 9 11 8 11-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>DMs first</h3><p>Our team never initiates direct messages.</p></div></div>
-    </div></section>
+      </div><div class="xg xg--3 iillus"><div class="reveal"><span class="buddy"><svg viewBox="0 0 300 300" aria-hidden="true"><g fill="#fff" stroke="#252228" stroke-width="7" stroke-linejoin="round"><ellipse cx="150" cy="170" rx="132" ry="34" transform="rotate(-16 150 170)" fill="none"/><circle cx="150" cy="145" r="84"/><path d="M150 61a84 84 0 0 1 0 168z" fill="#998fff"/><circle cx="150" cy="145" r="22" fill="#252228"/><path d="M24 207q120 40 252-73" fill="none"/></g></svg><i><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12a6 6 0 0 1 0 12H2V9a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M12 17h12a6 6 0 0 1 6 6v6H12a6 6 0 0 1 0-12z" fill="currentColor" opacity=".55"/></svg></i></span><h3>We may write first</h3><p>Our hiring and partnership teams sometimes reach out. Check them here before you answer.</p></div><div class="reveal"><span class="buddy"><svg viewBox="0 0 300 300" aria-hidden="true"><g fill="#fff" stroke="#252228" stroke-width="7" stroke-linejoin="round"><ellipse cx="150" cy="170" rx="132" ry="34" transform="rotate(-16 150 170)" fill="none"/><circle cx="150" cy="145" r="84"/><path d="M150 61a84 84 0 0 1 0 168z" fill="#998fff"/><circle cx="150" cy="145" r="22" fill="#252228"/><path d="M24 207q120 40 252-73" fill="none"/></g></svg><i><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><path d="M5 20A12 12 0 0 1 18 4M27 12a12 12 0 0 1-13 16" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" opacity=".6"/><circle cx="25" cy="7" r="3" fill="currentColor" opacity=".55"/><circle cx="7" cy="25" r="3" fill="currentColor" opacity=".55"/></svg></i></span><h3>Know the warning signs</h3><p>We will never ask for a recovery phrase, a private key or access to your wallet.</p></div><div class="reveal"><span class="buddy"><svg viewBox="0 0 300 300" aria-hidden="true"><g fill="#fff" stroke="#252228" stroke-width="7" stroke-linejoin="round"><ellipse cx="150" cy="170" rx="132" ry="34" transform="rotate(-16 150 170)" fill="none"/><circle cx="150" cy="145" r="84"/><path d="M150 61a84 84 0 0 1 0 168z" fill="#998fff"/><circle cx="150" cy="145" r="22" fill="#252228"/><path d="M24 207q120 40 252-73" fill="none"/></g></svg><i><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m5 9 11 8 11-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></i></span><h3>Report a fake</h3><p>Send details to <a href="mailto:security@lumen.example">security@lumen.example</a> so others can be warned.</p></div></div></section>
   </main>
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
@@ -151,6 +137,6 @@
     </div>
     <p class="footer__legal">Lumen is a fictional demonstration website. It provides illustrative information about a decentralised, non-custodial liquidity protocol made up of open-source, self-executing smart contracts. Figures, partners and products shown are placeholders. Lumen Labs does not control or operate any protocol on any blockchain network.</p>
   </footer>
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.js?v=1798617985" defer></script>
 </body>
 </html>

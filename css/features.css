@@ -437,6 +437,8 @@
 .borb > div:nth-child(2) { background: #cfcaff; }
 .borb > div > b { position: absolute; left: 32px; top: 26px; font-size: 30px; font-weight: 600; color: #4b3fa8; }
 .borb > div > svg { width: 70%; }
+.borb > div > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.borb > div > b { z-index: 1; }
 .borb .borb__w { grid-column: 1 / -1; height: 480px; background: linear-gradient(120deg, #6a5cf0, #8d7dff); }
 .borb__w i { position: absolute; width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; color: #6a5cf0; background: radial-gradient(circle at 35% 30%, #fff, #d2cbff 60%, #b1a5ff); box-shadow: 0 30px 40px -18px rgba(30, 10, 110, 0.5); }
 .borb__w svg { width: 100px; }

@@ -8,14 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=1798620655" />
-  <link rel="stylesheet" href="../css/pages.css?v=1798620655" />
-  <link rel="stylesheet" href="../css/refresh.css?v=1798620655" />
-  <link rel="stylesheet" href="../css/features.css?v=1798620655" />
-  <link rel="stylesheet" href="../css/info.css?v=1798620655" />
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=1798622276" />
+  <link rel="stylesheet" href="../css/pages.css?v=1798622276" />
+  <link rel="stylesheet" href="../css/refresh.css?v=1798622276" />
+  <link rel="stylesheet" href="../css/features.css?v=1798622276" />
+  <link rel="stylesheet" href="../css/info.css?v=1798622276" />
 </head>
 <body class="subpage" data-root="../">
   <!-- ============ NAV ============ -->
@@ -105,54 +102,77 @@
     </div>
   </header>
   <main>
-    <section class="phero phero--vis">
-      <div class="hero__bg" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span></div>
-      <div class="phero__content">
+    <section class="phero xhero papp"><div class="phero__content"><div class="badge reveal"><span class="tile tile--app tile--sm"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>Lumen App</div><h1 class="display reveal">Your Money, Always On</h1><p class="lead reveal">Save in dollars, earn every second, and take your money out whenever you need it.</p><div class="btn-row reveal "><a href="markets.html#savings" class="btn btn--primary">Open Web App</a><a href="#features" class="btn btn--soft">How It Works</a></div></div><div class="papp__phones"><div class="phones">
+          <!-- left phone -->
+          <div class="phone phone--left phone--side">
+            <div class="phone__notch"></div>
+            <div class="phone__status"><span>9:41</span><svg class="phone__sig" viewBox="0 0 66 13" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.500" y="6" width="3" height="7" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.500" y="0" width="3" height="13" rx="1"/><path d="M21 4.500a11 11 0 0 1 16 0L29 13z"/><rect x="42" y="0" width="21" height="13" rx="4"/><rect x="64" y="4" width="2" height="5" rx="1"/></g></svg></div>
+            <div class="ph-top"><span class="ph-avatar"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark" /></svg></span></div>
+            <div class="ph-earning">Earning 5.80%</div>
+            <div class="ph-sheet">
+              <div class="ph-sheet__title">Interest Rate</div>
+              <div class="ph-sheet__sub">You're Earning</div>
+              <div class="ph-sheet__big">5.80%</div>
+              <div class="ph-sheet__sub">Annual Percentage Yield</div>
+              <div class="ph-boost">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 3c-6 0-10 3-12.500 7L5 10.500 2.500 14l4 .5 3 3 .5 4 3.500-2.500.5-3.500C18 13 21 9 21 3zm-6 7.500a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM5 17l-2 4 4-2z"/></svg>
+                <div class="ph-sheet__cap">Boost your rate by 0.25%</div>
+                <div class="ph-sheet__mini">Keep your balance above $1,000 for 30 days to unlock a loyalty boost.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- center phone -->
+          <div class="phone phone--main">
+            <div class="phone__notch"></div>
+            <div class="phone__status"><span>9:41</span><svg class="phone__sig" viewBox="0 0 66 13" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.500" y="6" width="3" height="7" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.500" y="0" width="3" height="13" rx="1"/><path d="M21 4.500a11 11 0 0 1 16 0L29 13z"/><rect x="42" y="0" width="21" height="13" rx="4"/><rect x="64" y="4" width="2" height="5" rx="1"/></g></svg></div>
+            <div class="ph-top">
+              <span class="ph-avatar"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#lumen-mark" /></svg></span>
+              <span class="ph-clock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></span>
+            </div>
+            <div class="ph-earning"><span class="dot"></span> Earning 5.80%</div>
+            <div class="ph-balance" id="balance" aria-live="off"></div>
+            <div class="ph-earned"><span>+ $<b id="earned">1.0284</b></span> Earned Past Week</div>
+            <div class="ph-bars" id="bars"></div>
+            <div class="ph-dates"><span>Oct 26</span><span>Today</span></div>
+            <div class="ph-tabs"><span class="is-on">1W</span><span>1M</span><span>3M</span><span>1Y</span><span>ALL</span></div>
+          </div>
+
+          <!-- right phone -->
+          <div class="phone phone--side phone--right phone--dark">
+            <div class="phone__notch"></div>
+            <div class="phone__status"><span>9:41</span><svg class="phone__sig" viewBox="0 0 66 13" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.500" y="6" width="3" height="7" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.500" y="0" width="3" height="13" rx="1"/><path d="M21 4.500a11 11 0 0 1 16 0L29 13z"/><rect x="42" y="0" width="21" height="13" rx="4"/><rect x="64" y="4" width="2" height="5" rx="1"/></g></svg></div>
+            <div class="ph-close">×</div>
+            <div class="ph-earning ph-earning--dark">Simulated Rate 5.80%</div>
+            <div class="ph-sim">$586,198</div>
+            <div class="ph-sim-sub">in 20 years</div>
+            <svg class="ph-curve" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f86ff"/><stop offset="1" stop-color="#2b2a5c"/></linearGradient></defs>
+              <path d="M0 100 C60 96 110 82 150 55 S190 14 200 4 V110 H0Z" fill="url(#curveFill)"/>
+            </svg>
+          </div>
+        </div></div></section>
+    <section class="x x--tight"><div class="pnums"><div class="reveal"><b>5.80%</b><small>Example yearly rate</small></div><div class="reveal"><b>Every second</b><small>How often you earn</small></div><div class="reveal"><b>$0</b><small>Monthly fees</small></div></div></section>
+    <section class="x "><div class="isplit"><div class="xh">
+        <div class="xh__tag reveal">Savings calculator</div>
+        <h2 class="xh__t reveal">See what waiting can do.</h2>
+        <p class="xh__l reveal">Move the sliders to see how a balance could grow at a steady 5.80% a year.</p>
         
-        <div class="badge reveal"><span class="badge__icon badge__icon--app"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 4.2a8.8 8.8 0 0 1 0 17.6z" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>Lumen App</div>
-        <h1 class="display reveal">Savings That <br/>Never Sleep</h1>
-        <p class="lead reveal">Earn competitive rates, paid out every second, with Balance Shield protecting your deposits.</p>
-        <div class="btn-row reveal"><a href="#" class="btn btn--primary">Download on iOS</a><a href="#features" class="btn btn--soft">Learn More</a></div>
       </div>
-      <div class="phero__orb"><canvas class="hero3d" aria-label="Interactive 3D Lumen crystal"></canvas></div>
-    </section>
-    <section class="wrap"><div class="card-panel network">
-      <h2 class="h-sm reveal">Your money, working around the clock</h2>
-      <div class="network__stats network__stats--3"><div class="stat reveal"><div class="stat__val">5.80%</div><div class="stat__lbl">Current APY</div></div><div class="stat reveal"><div class="stat__val">Every second</div><div class="stat__lbl">Interest paid</div></div><div class="stat reveal"><div class="stat__val">$0</div><div class="stat__lbl">Monthly fees</div></div></div>
-    </div></section>
-    <section class="sec"><div class="container split">
-      <div class="split__copy">
-        <div class="mcard__tag reveal">Earn</div>
-        <h2 class="h-md reveal">Watch your balance grow in real time.</h2>
-        <p class="lead-sm lead-sm--dark reveal">Interest accrues and is paid to your balance every second — no lockups, no minimums, and you can withdraw whenever you like.</p>
-        <ul class="ticks reveal"><li>Rates sourced from global onchain markets</li><li>Withdraw any time, 24/7</li><li>No account minimums</li></ul>
+      <div class="pcalc reveal" data-calc><label><span>Starting amount <b data-out="amount">$5,000</b></span><input type="range" min="100" max="50000" step="100" value="5000" data-in="amount" /></label><label><span>Added each month <b data-out="monthly">$100</b></span><input type="range" min="0" max="2000" step="25" value="100" data-in="monthly" /></label><label><span>Years <b data-out="years">10</b></span><input type="range" min="1" max="30" value="10" data-in="years" /></label>
+      <div class="pcalc__r"><div><small>You could have</small><b data-out="total">$25,129</b></div><div><small>Of which earned</small><b class="ok" data-out="earned">$8,129</b></div></div><p>Example only. Rates change and returns are not guaranteed.</p></div></div></section>
+    <section class="x x--grey" id="features"><div class="xh xh--c">
         
-      </div>
-      <div class="split__art reveal"><div class="art art--phone"><div class="mini-phone"><small>Earning 5.80%</small><b>$9,128.74</b><div class="mini-bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:90%"></i></div></div></div></div>
-    </div></section>
-    <section class="sec"><div class="container split split--rev">
-      <div class="split__copy">
-        <div class="mcard__tag reveal">Protect</div>
-        <h2 class="h-md reveal">Balance Shield, built in.</h2>
-        <p class="lead-sm lead-sm--dark reveal">Deposits are backed by overcollateralised loans and an additional protection reserve, so you can save with confidence.</p>
-        <ul class="ticks reveal"><li>Overcollateralised by design</li><li>Protection reserve funded by the protocol</li><li>Transparent and verifiable onchain</li></ul>
+        <h2 class="xh__t reveal">Made to be simple.</h2>
+        <p class="xh__l reveal">The parts you need, and nothing in your way.</p>
         
-      </div>
-      <div class="split__art reveal"><div class="art art--shield"><span class="art__core art__core--lg"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.3 11.6 10 14 5.7-2.4 10-7.5 10-14V7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11.5 16 3.2 3.2 6-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="art__chip art__chip--a">Audited</span><span class="art__chip art__chip--b">Formally verified</span><span class="art__chip art__chip--c">Bug bounty</span></div></div>
-    </div></section>
-    <section id="features" class="sec"><div class="container">
-      <div class="sec__head sec__head--c"><h2 class="h-md reveal">Everything you need to save smarter.</h2></div>
-      <div class="fgrid fgrid--3"><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 6 18h9l-1 11 12-15h-9z" fill="currentColor"/></svg><h3>Instant deposits</h3><p>Add funds from your bank or card in seconds.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 16h24M16 4c3.5 3.5 5 7.5 5 12s-1.5 8.5-5 12c-3.5-3.5-5-7.5-5-12s1.5-8.5 5-12z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><h3>Global rates</h3><p>Access yields set by worldwide supply and demand.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 14V10a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><h3>Self-custody</h3><p>Your keys, your funds — always.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22V14a8 8 0 0 1 16 0v8l2 2H6zM13 27h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Smart alerts</h3><p>Know when rates move or interest lands.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V14M12 27V6M19 27v-9M26 27V10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>Clear insights</h3><p>Track earnings by day, week and year.</p></div><div class="tcard fcard reveal"><svg class="ticon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 26c0-4.4 3.6-7 8-7s8 2.6 8 7M21 6.5a4.5 4.5 0 0 1 0 9M23 19c3 .6 5 2.8 5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Real support</h3><p>Help from humans whenever you need it.</p></div></div>
-    </div></section>
+      </div><div class="xg xg--3 xg--white"><div class="xc reveal"><svg class="xc__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 6 18h9l-1 11 12-15h-9z" fill="currentColor"/></svg><h3>Add money quickly</h3><p>Use your bank account or move funds from another wallet.</p></div><div class="xc reveal"><svg class="xc__ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 16h24M16 4c3.5 3.5 5 7.5 5 12s-1.5 8.5-5 12c-3.5-3.5-5-7.5-5-12s1.5-8.5 5-12z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><h3>One rate for everyone</h3><p>Earn the same rate wherever you live.</p></div><div class="xc reveal"><svg class="xc__ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 16h11M24 16v5M28 16v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h3>You stay in control</h3><p>Your savings belong to you, not to us.</p></div><div class="xc reveal"><svg class="xc__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22V14a8 8 0 0 1 16 0v8l2 2H6zM13 27h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Useful alerts</h3><p>Hear about it when a rate moves or interest arrives.</p></div><div class="xc reveal"><svg class="xc__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V14M12 27V6M19 27v-9M26 27V10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>Clear progress</h3><p>See your earnings by day, week and year.</p></div><div class="xc reveal"><svg class="xc__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12a6 6 0 0 1 0 12H2V9a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M12 17h12a6 6 0 0 1 6 6v6H12a6 6 0 0 1 0-12z" fill="currentColor" opacity=".55"/></svg><h3>Help from people</h3><p>Talk to someone when you have a question.</p></div></div></section>
+    <section class="x "><div class="ibrief reveal"><div><h2>Balance <em>Shield</em></h2><p>A reserve funded by the protocol, designed to help cover shortfalls in rare extreme events.</p><div class="btn-row reveal btn-row--l"><a href="security.html" class="btn btn--white">Read About Security</a></div></div><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h17L5 24V6q0-3 3-3z" fill="currentColor"/><path d="M27 7v12q0 8-11 11-5-1-8-4z" fill="currentColor" opacity=".55"/></svg></div></section>
     <section class="faq faq--page">
       <h2 class="h-md faq__title reveal">FAQs</h2>
-      <div class="faq__list"><details class="qa reveal"><summary>How is interest paid?<span class="qa__plus"></span></summary><div class="qa__body"><p>Interest accrues continuously from borrowers in the underlying market and is reflected in your balance every second.</p></div></details><details class="qa reveal"><summary>Can I withdraw at any time?<span class="qa__plus"></span></summary><div class="qa__body"><p>Yes. There are no lockups — you can withdraw whenever liquidity is available in the market, which is the case almost always.</p></div></details><details class="qa reveal"><summary>What is Balance Shield?<span class="qa__plus"></span></summary><div class="qa__body"><p>Balance Shield is a protection layer funded by protocol reserves that is designed to cover shortfalls in rare extreme events.</p></div></details><details class="qa reveal"><summary>Which countries are supported?<span class="qa__plus"></span></summary><div class="qa__body"><p>The Lumen App is a demo product on this site; availability is illustrative.</p></div></details></div>
+      <div class="faq__list"><details class="qa reveal"><summary>How is interest paid?<span class="qa__plus"></span></summary><div class="qa__body"><p>Borrowers pay interest on their loans. Your share is added to your balance every second.</p></div></details><details class="qa reveal"><summary>Can I withdraw at any time?<span class="qa__plus"></span></summary><div class="qa__body"><p>Yes. There is no lockup, as long as the market has free liquidity.</p></div></details><details class="qa reveal"><summary>What is Balance Shield?<span class="qa__plus"></span></summary><div class="qa__body"><p>A reserve that can help cover losses in rare events. It is not insurance, and it has limits.</p></div></details><details class="qa reveal"><summary>Where is the app available?<span class="qa__plus"></span></summary><div class="qa__body"><p>Lumen App is a fictional product. The web app on this site is a simulation with play money.</p></div></details></div>
     </section>
-    <section class="cta">
-      <h2 class="display reveal">Start earning today.</h2>
-      <p class="lead reveal">Download the Lumen App and open an account in minutes.</p>
-      <div class="btn-row reveal"><a href="#" class="btn btn--primary">Download on iOS</a></div>
-    </section>
+    <section class="x x--tight"><div class="pband reveal"><h2>Start with any amount.</h2><p>Try the web app with play money. No sign-up needed.</p><div class="btn-row reveal "><a href="markets.html#savings" class="btn btn--primary">Open Web App</a></div></div></section>
   </main>
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
@@ -180,7 +200,6 @@
     </div>
     <p class="footer__legal">Lumen is a fictional demonstration website. It provides illustrative information about a decentralised, non-custodial liquidity protocol made up of open-source, self-executing smart contracts. Figures, partners and products shown are placeholders. Lumen Labs does not control or operate any protocol on any blockchain network.</p>
   </footer>
-  <script src="../js/main.js?v=1798620655" defer></script>
-  <script type="module" src="../js/hero3d.js?v=1798620655"></script>
+  <script src="../js/main.js?v=1798622276" defer></script>
 </body>
 </html>

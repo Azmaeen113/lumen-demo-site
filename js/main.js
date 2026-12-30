@@ -433,4 +433,41 @@
   docSearch && addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); docSearch.focus(); }
   });
+
+  // ---- savings calculator (Lumen App page) ----
+  const calc = $('[data-calc]');
+  if (calc) {
+    const RATE = 0.058 / 12;
+    const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    const update = () => {
+      const [amount, monthly, years] = ['amount', 'monthly', 'years'].map((k) => +$(`[data-in=${k}]`, calc).value);
+      const n = years * 12, growth = (1 + RATE) ** n;
+      const total = amount * growth + (monthly * (growth - 1)) / RATE;
+      const show = { amount: money(amount), monthly: money(monthly), years, total: money(total), earned: money(total - amount - monthly * n) };
+      for (const k in show) $(`[data-out=${k}]`, calc).textContent = show[k];
+    };
+    calc.addEventListener('input', update);
+    update();
+  }
+
+  // ---- alert preview (Pulse page) ----
+  const alertForm = $('[data-pulse]');
+  if (alertForm) {
+    const field = (k) => $(`[data-in=${k}]`, alertForm);
+    const start = { rate: 6, health: 1.5, earn: 25 };
+    const say = {
+      rate: (v) => [`USDC rate is now ${(v + 0.1).toFixed(1)}%`, `It passed your level of ${v}%.`],
+      health: (v) => [`Health factor is ${Math.max(0, v - 0.05).toFixed(2)}`, `It fell below your level of ${v}. Repay or add collateral.`],
+      earn: (v) => [`You have earned $${v.toFixed(2)}`, 'Your savings reached the amount you set.'],
+    };
+    const show = () => {
+      const [title, text] = say[field('type').value](+field('level').value || 0);
+      $('[data-out=title]').textContent = title;
+      $('[data-out=text]').textContent = text;
+      $('[data-out=by]').textContent = field('by').value;
+    };
+    field('type').addEventListener('change', () => { field('level').value = start[field('type').value]; });
+    alertForm.addEventListener('input', show);
+    alertForm.addEventListener('submit', (e) => { e.preventDefault(); show(); const n = $('.pphone .note'); n.classList.remove('is-new'); void n.offsetWidth; n.classList.add('is-new'); });
+  }
 })();

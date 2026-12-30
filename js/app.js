@@ -1,6 +1,6 @@
 // Screens for the two demo apps: pages/markets.html (V3) and pages/earn.html (Pro, V4).
 // Money rules live in appengine.js. State stays in this browser. No real wallet is ever contacted.
-import * as E from './appengine.js?v=1798622276';
+import * as E from './appengine.js?v=1798625007';
 
 const root = document.querySelector('#app');
 const APP = root.dataset.app; // 'markets' | 'earn'
@@ -151,13 +151,26 @@ function borrowHtml() {
 const NAV = APP === 'markets' ? [['dashboard', 'Dashboard'], ['markets', 'Markets'], ['savings', 'Savings']] : [['home', 'Home', 'home'], ['activity', 'Activity', 'clock'], ['earn', 'Earn', 'pct'], ['borrow', 'Borrow', 'coin']];
 const link = ([h, t, i]) => `<a href="#${h}" data-nav="${h}">${i ? ic(i) : ''}${t}</a>`;
 const ext = ([h, t, i]) => `<a href="${h}">${i ? ic(i) : ''}${t}</a>`;
-const walletBtn = () => (S.connected ? `<button class="b" data-do="account"><i class="dot"></i>Demo wallet</button>` : '<button class="b b--w" data-do="connect">Connect Wallet</button>');
+const WALLETS = [
+  ['metamask', 'MetaMask', '#f6851b', 'M'], ['coinbase', 'Coinbase Wallet', '#0052ff', 'C'], ['trust', 'Trust Wallet', '#3375bb', 'T'], ['binance', 'Binance Wallet', '#f0b90b', 'B'],
+  ['walletconnect', 'WalletConnect', '#3b99fc', 'W'], ['rabby', 'Rabby', '#7084ff', 'R'], ['okx', 'OKX Wallet', '#111', 'O'], ['phantom', 'Phantom', '#ab9ff2', 'P'],
+  ['rainbow', 'Rainbow', '#f1517b', 'R'], ['ledger', 'Ledger', '#222', 'L'], ['safe', 'Safe', '#12 a45a'.replace(' ',''), 'S'], ['other', 'Browser wallet', '#6b7280', '+'],
+];
+const NETWORKS = [
+  ['ethereum', 'Ethereum', '#627eea', 'E'], ['polygon', 'Polygon', '#8247e5', 'P'], ['arbitrum', 'Arbitrum', '#28a0f0', 'A'], ['optimism', 'Optimism', '#ff0420', 'O'],
+  ['base', 'Base', '#0052ff', 'B'], ['avalanche', 'Avalanche', '#e84142', 'A'], ['bnb', 'BNB Chain', '#f0b90b', 'B'], ['gnosis', 'Gnosis', '#133629', 'G'],
+  ['scroll', 'Scroll', '#ffd9a0', 'S'], ['zksync', 'zkSync Era', '#8c8dfc', 'Z'], ['linea', 'Linea', '#61dfff', 'L'], ['sonic', 'Sonic', '#1a1a2e', 'S'],
+];
+const wtok = (c, g) => `<span class="wtk" style="--c:${c}" aria-hidden="true">${g}</span>`;
+const netById = (id) => NETWORKS.find((n) => n[0] === id) || NETWORKS[0];
+const netBtn = () => { const [, name, c, g] = netById(S.network); return `<button class="b bnet" data-do="network" aria-label="Network: ${name}">${wtok(c, g)}<span class="bnet__n">${name}</span><i>⌄</i></button>`; };
+const walletBtn = () => (S.connected ? `<button class="b" data-do="account"><i class="dot"></i>${S.wallet_name || "Wallet"}</button>` : '<button class="b b--w" data-do="connect">Connect Wallet</button>');
 const foot = '<footer class="foot"><nav><a href="legal.html">Terms</a><a href="legal.html">Privacy</a><a href="docs.html">Docs</a><a href="faqs.html">FAQs</a><a href="help.html">Get Support</a><button data-do="privacy">Manage analytics</button></nav><p>Fictional demo. Balances, prices and rates are not real.</p></footer>';
 function frame() {
   root.innerHTML = APP === 'markets'
     ? `<div class="ann" data-ann><span>${MARK}Lumen App is available on iOS and Android <a href="app.html">Get the app ↗</a></span><button data-do="ann" aria-label="Dismiss">×</button></div>
-      <header class="top"><a class="brand" href="../index.html" aria-label="Lumen home">${MARK}lumen</a><nav aria-label="App">${NAV.map(link).join('')}<details class="more"><summary>More</summary><div>${[['insights.html', 'Insights'], ['governance.html', 'Governance'], ['docs.html', 'Docs'], ['faqs.html', 'FAQs']].map(ext).join('')}</div></details></nav><div class="acts"><a class="b" href="earn.html">Lumen V4 ↗</a><button class="b" data-do="swap">${ic('swap')}Swap</button><button class="b" data-do="bridge">${ic('bridge')}Bridge LUSD</button><span data-wallet></span><button class="b b--i" data-do="settings" aria-label="Settings">${ic('gear')}</button></div></header><main data-view></main>${foot}`
-    : `<div class="proapp"><aside><a class="brand" href="../index.html" aria-label="Lumen home">${MARK}lumen <em>PRO</em></a><nav aria-label="App">${NAV.slice(0, 2).map(link).join('')}<h3>Explore</h3>${NAV.slice(2).map(link).join('')}<button data-do="swap">${ic('swap')}Swap</button><h3>Protocol</h3>${[['insights.html', 'Insights', 'chart'], ['v3.html', 'Protocol', 'globe'], ['governance.html', 'Governance', 'vote'], ['docs.html', 'Developer Docs', 'doc']].map(ext).join('')}<h3>Support</h3>${[['help.html', 'Help', 'help']].map(ext).join('')}</nav><a class="tip" href="markets.html"><b>Looking for V3?</b><small>Open the Core market</small></a></aside><div class="body"><header class="ptop"><span class="demo">Demo mode</span><span data-wallet></span><button class="b b--i" data-do="settings" aria-label="Settings">${ic('gear')}</button></header><main data-view></main>${foot}</div></div>`;
+      <header class="top"><a class="brand" href="../index.html" aria-label="Lumen home">${MARK}lumen</a><nav aria-label="App">${NAV.map(link).join('')}<details class="more"><summary>More</summary><div>${[['insights.html', 'Insights'], ['governance.html', 'Governance'], ['docs.html', 'Docs'], ['faqs.html', 'FAQs']].map(ext).join('')}</div></details></nav><div class="acts"><a class="b" href="earn.html">Lumen V4 ↗</a><button class="b" data-do="swap">${ic('swap')}Swap</button><button class="b" data-do="bridge">${ic('bridge')}Bridge LUSD</button><span data-netbtn></span><span data-wallet></span><button class="b b--i" data-do="settings" aria-label="Settings">${ic('gear')}</button></div></header><main data-view></main>${foot}`
+    : `<div class="proapp"><aside><a class="brand" href="../index.html" aria-label="Lumen home">${MARK}lumen <em>PRO</em></a><nav aria-label="App">${NAV.slice(0, 2).map(link).join('')}<h3>Explore</h3>${NAV.slice(2).map(link).join('')}<button data-do="swap">${ic('swap')}Swap</button><h3>Protocol</h3>${[['insights.html', 'Insights', 'chart'], ['v3.html', 'Protocol', 'globe'], ['governance.html', 'Governance', 'vote'], ['docs.html', 'Developer Docs', 'doc']].map(ext).join('')}<h3>Support</h3>${[['help.html', 'Help', 'help']].map(ext).join('')}</nav><a class="tip" href="markets.html"><b>Looking for V3?</b><small>Open the Core market</small></a></aside><div class="body"><header class="ptop"><span class="demo">Demo mode</span><span data-netbtn></span><span data-wallet></span><button class="b b--i" data-do="settings" aria-label="Settings">${ic('gear')}</button></header><main data-view></main>${foot}</div></div>`;
 }
 function draw() {
   const [name, arg] = route();
@@ -166,6 +179,7 @@ function draw() {
   $$('[data-q]').forEach((i) => { i.value = ui.q; });
   $$('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (view === 'asset' ? 'markets' : view)));
   $('[data-wallet]').innerHTML = walletBtn();
+  const nb = $('[data-netbtn]'); if (nb) nb.innerHTML = netBtn();
 }
 const redrawRows = () => { const b = $('[data-rows]'); if (b) b.innerHTML = APP === 'markets' ? rowsHtml() : route()[0] === 'borrow' ? borrowHtml() : groupsHtml(); };
 
@@ -211,8 +225,11 @@ function bridgeDialog(from = 'Ethereum', to = 'Base') {
   openDlg('Bridge LUSD', `<div class="nets"><label>From${coinPick('from', from, nets)}</label><button class="flip" data-do="flip" aria-label="Switch direction">→</button><label>To${coinPick('to', to, nets)}</label></div>${amountBox(`<b>${tok('LUSD', 'tk--s')}LUSD</b>`, 'Amount')}<ul class="facts" data-facts></ul><p class="err" data-err role="alert"></p><button class="b b--w b--l" data-do="submit">Bridge</button>`);
   refresh();
 }
-const connectDialog = () => openDlg('Connect demo wallet', `<p class="dim">This is a simulation with play money. It does not connect to a real wallet, and it never asks for a recovery phrase or private key.</p><button class="opt" data-do="login">${MARK}<span><b>Demo wallet</b><small>4 ETH, 12,000 USDC and more</small></span></button>`);
-const accountDialog = () => openDlg('Demo wallet', `${walletPanel()}<div class="row"><button class="b b--l" data-do="logout">Disconnect</button><button class="b b--l" data-do="reset">Reset demo</button></div>`);
+const connectDialog = () => openDlg('Connect a wallet', `<p class="dim">Pick a wallet to continue. This is a simulation — it opens a demo balance and never asks for your recovery phrase or private key.</p><div class="wgrid">${WALLETS.map(([id, name, c, g]) => `<button class="wopt" data-w="${id}">${wtok(c, g)}<b>${name}</b></button>`).join('')}</div>`);
+const networkDialog = () => openDlg('Select a network', `<p class="dim">Choose the network to view. Example networks for this demo.</p><div class="wgrid">${NETWORKS.map(([id, name, c, g]) => `<button class="wopt${S.network === id ? ' is-on' : ''}" data-net="${id}">${wtok(c, g)}<b>${name}</b></button>`).join('')}</div>`);
+const connectWith = (id) => { const w = WALLETS.find((x) => x[0] === id); S.connected = true; S.wallet_name = w[1]; save(); closeDlg(); draw(); toast(`Connected with ${w[1]}`); };
+const setNetwork = (id) => { S.network = id; save(); closeDlg(); draw(); toast(`Switched to ${netById(id)[1]}`); };
+const accountDialog = () => openDlg(S.wallet_name || 'Wallet', `<div class="winfo">${wtok('#998fff', (S.wallet_name || 'W')[0])}<div><b>${S.wallet_name || 'Wallet'}</b><small>0x7c…a91e · ${netById(S.network)[1]}</small></div></div>${walletPanel()}<div class="row"><button class="b b--l" data-do="logout">Disconnect</button><button class="b b--l" data-do="reset">Reset demo</button></div>`);
 const settingsDialog = () => openDlg('Settings', '<p class="dim">Your demo balances are saved in this browser only.</p><div class="row"><button class="b b--l" data-do="privacy">Manage analytics</button><button class="b b--l" data-do="reset">Reset demo</button></div>');
 
 const formMax = () => (form.kind === 'act' ? E.maxFor(S, form.act, form.market, form.sym) : form.kind === 'swap' ? S.wallet[form.from] || 0 : E.onNetwork(S, form.from));
@@ -262,7 +279,7 @@ function privacy() {
 /* ---------- events ---------- */
 const DO = {
   close: closeDlg, connect: connectDialog, account: accountDialog, settings: settingsDialog, submit,
-  swap: () => swapDialog(), bridge: () => bridgeDialog(),
+  swap: () => swapDialog(), bridge: () => bridgeDialog(), network: networkDialog,
   privacy: () => { if (dlg.open) closeDlg(); privacy(); },
   ann: () => { $('[data-ann]').remove(); try { sessionStorage.setItem('lumen-ann', '1'); } catch {} },
   login: () => { S.connected = true; save(); closeDlg(); draw(); toast('Demo wallet connected'); },
@@ -272,11 +289,13 @@ const DO = {
   flip: () => { const { kind, from, to } = form; (kind === 'swap' ? swapDialog : bridgeDialog)(to, from); },
 };
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-do],[data-act],[data-sort],[data-market],[data-go]');
+  const t = e.target.closest('[data-do],[data-w],[data-net],[data-act],[data-sort],[data-market],[data-go]');
   if (!e.target.closest('.more')) $('.more')?.removeAttribute('open');
   if (!t || t.disabled) return;
   const d = t.dataset;
   if (d.do) DO[d.do]();
+  else if (d.w) connectWith(d.w);
+  else if (d.net) setNetwork(d.net);
   else if (d.act) actDialog(d.act, d.m || null, d.s || null);
   else if (d.sort) { ui.dir = ui.sort === d.sort ? -ui.dir : d.sort === 'name' ? 1 : -1; ui.sort = d.sort; $('.mk thead tr').innerHTML = head(); redrawRows(); $(`[data-sort=${d.sort}]`).focus(); }
   else if (d.market) { ui.market = d.market; $$('[data-market]').forEach((b) => b.setAttribute('aria-pressed', b === t)); redrawRows(); }

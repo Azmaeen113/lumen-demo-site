@@ -215,3 +215,18 @@ svg { display: block; }
   .hero > div > b { font-size: 21px; }
   .list li { gap: 10px; }
 }
+
+/* wallet picker and network switcher */
+.wtk { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--c); color: #fff; font: 700 15px var(--font); }
+.wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.wopt { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 14px; background: var(--bg3); color: #fff; font: 600 15px var(--font); text-align: left; }
+.wopt:hover { background: #3a3a3e; }
+.wopt.is-on { box-shadow: inset 0 0 0 2px #998fff; }
+.wopt b { font-weight: 600; }
+.bnet { gap: 7px; }
+.bnet .wtk { width: 22px; height: 22px; border-radius: 7px; font-size: 11px; }
+.bnet i { font-style: normal; color: var(--dim); }
+.winfo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.winfo .wtk { width: 44px; height: 44px; font-size: 18px; }
+.winfo b { display: block; font-size: 17px; font-weight: 600; }
+@media (max-width: 640px) { .bnet__n { display: none; } .wgrid { grid-template-columns: 1fr; } }

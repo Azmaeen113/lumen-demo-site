@@ -36,7 +36,7 @@ export function pool(market, sym) {
   return { ...a, market, supplied, borrowed, liquidity: supplied - borrowed, supplyApy: shift(a.supplyApy), borrowApy: shift(a.borrowApy) };
 }
 
-export const fresh = () => ({ connected: false, at: Date.now(), wallet: { ETH: 4, USDC: 12000, USDT: 5000, WBTC: 0.12, LUSD: 2500, LUM: 40 }, bridged: { Base: 0, Arbitrum: 0 }, supply: {}, debt: {}, saved: 0, log: [] });
+export const fresh = () => ({ connected: false, wallet_name: null, network: 'ethereum', at: Date.now(), wallet: { ETH: 4, USDC: 12000, USDT: 5000, WBTC: 0.12, LUSD: 2500, LUM: 40 }, bridged: { Base: 0, Arbitrum: 0 }, supply: {}, debt: {}, saved: 0, log: [] });
 const key = (market, sym) => `${market}:${sym}`;
 export const supplied = (s, market, sym) => s.supply[key(market, sym)] || 0;
 export const owed = (s, market, sym) => s.debt[key(market, sym)] || 0;

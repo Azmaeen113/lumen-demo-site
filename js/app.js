@@ -1,6 +1,6 @@
 // Screens for the two demo apps: pages/markets.html (V3) and pages/earn.html (Pro, V4).
 // Money rules live in appengine.js. State stays in this browser. No real wallet is ever contacted.
-import * as E from './appengine.js?v=1798663380';
+import * as E from './appengine.js?v=1798702710';
 
 const root = document.querySelector('#app');
 const APP = root.dataset.app; // 'markets' | 'earn'
